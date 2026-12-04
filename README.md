@@ -2,7 +2,7 @@
 
 A Tampermonkey userscript that moves YouTube's comments (and chapters) into the sidebar beside the video, so you can read them while you watch instead of scrolling down under the player.
 
-Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), currently version 2.9.
+Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), currently version 2.10.
 
 ## Features
 
@@ -29,6 +29,12 @@ Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), 
 
 The script runs on `https://www.youtube.com/*` and needs no special permissions (`@grant none`).
 
+### Updates
+
+The script header points `@updateURL` and `@downloadURL` at the copy on the `main` branch, so Tampermonkey picks up new versions on its own when it runs its periodic update check. To check straight away: Tampermonkey dashboard → **Installed userscripts** → **Check for userscript updates** (or the script's own "last updated" link).
+
+If you installed a version from before 2.10 by pasting it in, it has no update URL. Install once from the raw link above to switch to automatic updates; Tampermonkey replaces the old copy because the name and namespace match.
+
 ## Development notes
 
 Things to keep in mind when changing the script:
@@ -39,7 +45,8 @@ Things to keep in mind when changing the script:
 - **Chapters** come from YouTube's engagement panels (`engagement-panel-macro-markers-description-chapters` and `engagement-panel-macro-markers-auto-chapters`). The panel element can linger from the previous video, so availability is checked by counting chapter segments in the progress bar (`.ytp-chapter-hover-container`).
 - **State lives on `<html>` classes**: `ytcs-watch` (script active), `ytcs-comments` / `ytcs-chapters` (current tab), `ytcs-fit` (player width cap applied), `ytcs-noscroll` (page scroll locked). Most of the layout is CSS keyed on these.
 - **Selectors break**: YouTube renames elements and attributes from time to time. When something stops working, first check that the selectors in `ensure()`, `findChaptersPanel()`, `alignActionTabs()`, `fitPlayer()` and `descriptionExpanded()` still match the page.
-- **Versioning**: bump `@version` in the header with every change. Tampermonkey compares it when checking for updates.
+- **Versioning**: bump `@version` in the header with every change. Tampermonkey only installs an update when the version on `main` is higher than the installed one, so a change merged without a bump never reaches anyone. Versions compare part by part as numbers, so 2.10 is newer than 2.9.
+- **Releasing**: users update from `main`, so anything merged there ships. Do work on a branch and merge to `main` when it's ready.
 
 ## Testing a change
 

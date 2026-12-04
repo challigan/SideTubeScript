@@ -1,11 +1,13 @@
 // ==UserScript==
 // @name         YouTube Comments in Sidebar (toggle)
 // @namespace    carl.yt-comments-sidebar
-// @version      2.9
+// @version      2.10
 // @description  Adds Videos / Comments / Chapters tabs to the YouTube top bar; the sidebar shows the chosen one beside the video and scrolls on its own.
 // @match        https://www.youtube.com/*
 // @run-at       document-idle
 // @grant        none
+// @updateURL    https://raw.githubusercontent.com/challigan/SideTubeScript/main/youtube-comments-sidebar.user.js
+// @downloadURL  https://raw.githubusercontent.com/challigan/SideTubeScript/main/youtube-comments-sidebar.user.js
 // ==/UserScript==
 
 (() => {
