@@ -24,7 +24,7 @@ Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), 
 2. Open the raw script: <https://raw.githubusercontent.com/challigan/SideTubeScript/main/youtube-comments-sidebar.user.js>
    Tampermonkey recognises the `.user.js` file and offers to install it. Click **Install**.
 
-   Or install by hand: Tampermonkey dashboard → **Create a new script**, replace the template with the contents of `youtube-comments-sidebar.user.js`, and save.
+   Or install by hand: download the script from the latest [release](https://github.com/challigan/SideTubeScript/releases/latest), then in the Tampermonkey dashboard → **Create a new script**, replace the template with its contents, and save.
 3. Open or reload any YouTube video.
 
 The script runs on `https://www.youtube.com/*` and needs no special permissions (`@grant none`).
@@ -47,6 +47,14 @@ Things to keep in mind when changing the script:
 - **Selectors break**: YouTube renames elements and attributes from time to time. When something stops working, first check that the selectors in `ensure()`, `findChaptersPanel()`, `alignActionTabs()`, `fitPlayer()` and `descriptionExpanded()` still match the page.
 - **Versioning**: bump `@version` in the header with every change. Tampermonkey only installs an update when the version on `main` is higher than the installed one, so a change merged without a bump never reaches anyone. Versions compare part by part as numbers, so 2.10 is newer than 2.9.
 - **Releasing**: users update from `main`, so anything merged there ships. Do work on a branch and merge to `main` when it's ready.
+
+## Releasing a new version
+
+1. Bump `@version` in the script header.
+2. Add a `## <version>` section at the top of [`CHANGELOG.md`](CHANGELOG.md) saying what changed.
+3. Merge to `main`.
+
+The [Release workflow](.github/workflows/release.yml) then tags the commit `v<version>` and publishes a GitHub release with the script attached and the changelog section as its notes. Pushes that don't change the version are skipped, so a release is only made once per version. To rerun it by hand: **Actions** → **Release** → **Run workflow**.
 
 ## Testing a change
 

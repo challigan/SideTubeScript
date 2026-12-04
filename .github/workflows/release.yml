@@ -1,0 +1,67 @@
+# Publishes a GitHub release whenever the script's @version changes on main.
+# The release is tagged v<version>, has the script attached, and takes its notes
+# from that version's section in CHANGELOG.md.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - youtube-comments-sidebar.user.js
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      SCRIPT: youtube-comments-sidebar.user.js
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Read the version from the script header
+        id: version
+        run: |
+          version=$(awk '$1 == "//" && $2 == "@version" { print $3; exit }' "$SCRIPT")
+          if [ -z "$version" ]; then
+            echo "::error file=$SCRIPT::No @version line in the script header"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Script version: $version"
+
+      - name: Publish the release unless this version already has one
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" > /dev/null 2>&1; then
+            echo "Release $tag already exists, nothing to do."
+            exit 0
+          fi
+
+          # This version's section of CHANGELOG.md, without its "## <version>" heading
+          changes=$(awk -v v="$VERSION" '$1 == "##" && $2 == v { found = 1; next } found && /^## / { exit } found' CHANGELOG.md 2> /dev/null || true)
+          if [ -z "$(printf '%s' "$changes" | tr -d '[:space:]')" ]; then
+            echo "::warning file=CHANGELOG.md::No \"## $VERSION\" section, so the release has install instructions only"
+          fi
+
+          raw_url="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/main/${SCRIPT}"
+          {
+            echo "**Install:** with [Tampermonkey](https://www.tampermonkey.net/) installed, open [${SCRIPT}](${raw_url}) and click **Install**. Or download the file below and paste it into a new Tampermonkey script."
+            echo
+            printf '%s\n' "$changes"
+          } > "$RUNNER_TEMP/notes.md"
+
+          gh release create "$tag" "$SCRIPT" \
+            --target "$GITHUB_SHA" \
+            --title "$tag" \
+            --notes-file "$RUNNER_TEMP/notes.md"
