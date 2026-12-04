@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         YouTube Comments in Sidebar (toggle)
 // @namespace    carl.yt-comments-sidebar
-// @version      2.10
+// @version      2.11
 // @description  Adds Videos / Comments / Chapters tabs to the YouTube top bar; the sidebar shows the chosen one beside the video and scrolls on its own.
 // @match        https://www.youtube.com/*
 // @run-at       document-idle
@@ -43,6 +43,23 @@
       line-height: var(--ytcs-btn-h, 36px);
       border-radius: calc(var(--ytcs-btn-h, 36px) / 2);
     }
+    /* Tab colours match YouTube's own grey buttons (unselected) and Subscribe button (selected).
+       YouTube no longer exposes these as --yt-spec-* variables, so set them per theme:
+       YouTube puts a "dark" attribute on <html> in dark theme. */
+    html {
+      --ytcs-tab-bg: rgba(0,0,0,.05);
+      --ytcs-tab-bg-hover: rgba(0,0,0,.1);
+      --ytcs-tab-fg: #0f0f0f;
+      --ytcs-tab-selected-bg: #0f0f0f;
+      --ytcs-tab-selected-fg: #f1f1f1;
+    }
+    html[dark] {
+      --ytcs-tab-bg: rgba(255,255,255,.1);
+      --ytcs-tab-bg-hover: rgba(255,255,255,.2);
+      --ytcs-tab-fg: #f1f1f1;
+      --ytcs-tab-selected-bg: #f1f1f1;
+      --ytcs-tab-selected-fg: #0f0f0f;
+    }
     .ytcs-tab {
       font: 500 14px/36px Roboto, Arial, sans-serif;
       padding: 0 16px;
@@ -50,13 +67,13 @@
       border-radius: 18px;
       cursor: pointer;
       white-space: nowrap;
-      background: var(--yt-spec-badge-chip-background, rgba(255,255,255,.1));
-      color: var(--yt-spec-text-primary, #f1f1f1);
+      background: var(--ytcs-tab-bg);
+      color: var(--ytcs-tab-fg);
     }
-    .ytcs-tab:hover { background: var(--yt-spec-button-chip-background-hover, rgba(255,255,255,.2)); }
+    .ytcs-tab:hover { background: var(--ytcs-tab-bg-hover); }
     .ytcs-tab[aria-selected="true"] {
-      background: var(--yt-spec-text-primary, #f1f1f1);
-      color: var(--yt-spec-text-primary-inverse, #0f0f0f);
+      background: var(--ytcs-tab-selected-bg);
+      color: var(--ytcs-tab-selected-fg);
     }
 
     /* ---- Sidebar pinned beside the player; its contents scroll inside it, never the page ---- */

@@ -2,7 +2,7 @@
 
 A Tampermonkey userscript that moves YouTube's comments (and chapters) into the sidebar beside the video, so you can read them while you watch instead of scrolling down under the player.
 
-Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), currently version 2.10.
+Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), currently version 2.11.
 
 ![A YouTube video with the Comments tab selected: the comments fill the sidebar to the right of the player, and Videos / Comments tabs sit in the top bar beside Create](docs/screenshot.webp)
 
@@ -48,6 +48,7 @@ Things to keep in mind when changing the script:
 - **Nothing is cloned**: the real `ytd-comments#comments` element is moved into the sidebar and moved back to its original spot when the script steps aside, so YouTube's own loading, sorting and replies keep working.
 - **Chapters** come from YouTube's engagement panels (`engagement-panel-macro-markers-description-chapters` and `engagement-panel-macro-markers-auto-chapters`). The panel element can linger from the previous video, so availability is checked by counting chapter segments in the progress bar (`.ytp-chapter-hover-container`).
 - **State lives on `<html>` classes**: `ytcs-watch` (script active), `ytcs-comments` / `ytcs-chapters` (current tab), `ytcs-fit` (player width cap applied), `ytcs-noscroll` (page scroll locked). Most of the layout is CSS keyed on these.
+- **Light and dark theme**: YouTube puts a `dark` attribute on `<html>` in dark theme. Its old `--yt-spec-*` colour variables are no longer defined, so the tab colours are set for each theme at the top of the CSS (`--ytcs-tab-*`), copied from YouTube's own grey buttons and Subscribe button. Check both themes after changing anything visible.
 - **Selectors break**: YouTube renames elements and attributes from time to time. When something stops working, first check that the selectors in `ensure()`, `findChaptersPanel()`, `alignActionTabs()`, `fitPlayer()` and `descriptionExpanded()` still match the page.
 - **Versioning**: bump `@version` in the header with every change. Tampermonkey only installs an update when the version on `main` is higher than the installed one, so a change merged without a bump never reaches anyone. Versions compare part by part as numbers, so 2.10 is newer than 2.9.
 - **Releasing**: users update from `main`, so anything merged there ships. Do work on a branch and merge to `main` when it's ready.

@@ -2,6 +2,10 @@
 
 Each `## <version>` section becomes the notes of that version's GitHub release. Add one whenever you bump `@version`.
 
+## 2.11
+
+- Fixed the tabs in YouTube's light theme. Unselected tabs were white on white and almost invisible. The tabs now look like YouTube's own buttons in both themes: grey when unselected, and black (light theme) or white (dark theme) when selected.
+
 ## 2.10
 
 First release from this repository.
