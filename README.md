@@ -4,6 +4,10 @@ A Tampermonkey userscript that moves YouTube's comments (and chapters) into the 
 
 Script: [`youtube-comments-sidebar.user.js`](youtube-comments-sidebar.user.js), currently version 2.10.
 
+![A YouTube video with the Comments tab selected: the comments fill the sidebar to the right of the player, and Videos / Comments tabs sit in the top bar beside Create](docs/screenshot.webp)
+
+*The Comments tab open. The comments sit beside the player and scroll on their own. The Comments button beside the bell does the same as the one in the top bar. This video has no chapters, so the Chapters tabs are hidden.*
+
 ## Features
 
 - **Videos / Comments / Chapters tabs** in the YouTube top bar, just left of the Create button. They choose what the right-hand sidebar shows:
